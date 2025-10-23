@@ -32,28 +32,30 @@ class _State extends ConsumerState<Panel> {
       child: Container(
         color: panelChoice.color,
         child: Center(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  isEditing
-                      ? Editables(choiceIndex: widget.choiceIndex)
-                      : Text(
-                          panelChoice.value,
-                          style: TextStyle(color: widget.textColor),
-                        ),
-                  IconButton(
-                    onPressed: () {
-                      setState(() => isEditing = !isEditing);
-                    },
-                    icon: isEditing ? Icon(Icons.close) : Icon(Icons.edit),
-                  ),
-                ],
-              ),
-            ],
-          ),
+          child: isEditing
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Editables(choiceIndex: widget.choiceIndex),
+                    IconButton(
+                      onPressed: () => setState(() => isEditing = !isEditing),
+                      icon: Icon(Icons.close),
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      panelChoice.value,
+                      style: TextStyle(color: widget.textColor),
+                    ),
+                    IconButton(
+                      onPressed: () => setState(() => isEditing = !isEditing),
+                      icon: Icon(Icons.edit),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

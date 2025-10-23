@@ -17,6 +17,7 @@ class Coin extends ConsumerWidget {
     Choice choice = ref.watch(resultChoiceProvider);
 
     return Positioned.fill(
+      top: 500,
       child: Align(
         alignment: Alignment.center,
         child: MaterialButton(

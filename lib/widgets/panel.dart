@@ -1,8 +1,8 @@
 import 'package:dxqd/states/choice_list_state.dart';
 import 'package:dxqd/models/choice.dart';
+import 'package:dxqd/widgets/editables.dart';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class Panel extends ConsumerStatefulWidget {
@@ -21,26 +21,12 @@ class Panel extends ConsumerStatefulWidget {
 
 class _State extends ConsumerState<Panel> {
   bool isEditing = false;
-  // late final TextEditingController _controller;
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   _controller = TextEditingController();
-  // }
-
-  // @override
-  // void dispose() {
-  //   _controller.dispose();
-  //   super.dispose();
-  // }
 
   @override
   Widget build(BuildContext context) {
     Choice panelChoice = ref.watch(
       choiceListProvider.select((choices) => choices[widget.choiceIndex]),
     );
-    // _controller.text = panelChoice.value;
 
     return Expanded(
       child: Container(
@@ -49,54 +35,22 @@ class _State extends ConsumerState<Panel> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              isEditing
-                  ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 500,
-                          color: Colors.white,
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: TextFormField(
-                              initialValue: panelChoice.value,
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(),
-                                labelText: 'New choice value',
-                              ),
-                              onChanged: (value) => ref
-                                  .read(choiceListProvider.notifier)
-                                  .changeValue(
-                                    index: widget.choiceIndex,
-                                    newValue: value,
-                                  ),
-                            ),
-                          ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  isEditing
+                      ? Editables(choiceIndex: widget.choiceIndex)
+                      : Text(
+                          panelChoice.value,
+                          style: TextStyle(color: widget.textColor),
                         ),
-                        Container(
-                          width: 500,
-                          color: Colors.white,
-                          child: HueRingPicker(
-                            pickerColor: panelChoice.color,
-                            onColorChanged: (color) => ref
-                                .read(choiceListProvider.notifier)
-                                .changeColor(
-                                  index: widget.choiceIndex,
-                                  newColor: color,
-                                ),
-                          ),
-                        ),
-                      ],
-                    )
-                  : Text(
-                      panelChoice.value,
-                      style: TextStyle(color: widget.textColor),
-                    ),
-              IconButton(
-                onPressed: () {
-                  setState(() => isEditing = !isEditing);
-                },
-                icon: isEditing ? Icon(Icons.close) : Icon(Icons.edit),
+                  IconButton(
+                    onPressed: () {
+                      setState(() => isEditing = !isEditing);
+                    },
+                    icon: isEditing ? Icon(Icons.close) : Icon(Icons.edit),
+                  ),
+                ],
               ),
             ],
           ),

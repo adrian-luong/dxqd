@@ -6,13 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class ChoiceListNotifier extends Notifier<List<Choice>> {
   @override
   List<Choice> build() => [
-    Choice(value: 'Hello', indicator: Colors.red),
-    Choice(value: 'World', indicator: Colors.green),
+    Choice(value: 'Hello', color: Colors.red),
+    Choice(value: 'World', color: Colors.green),
   ];
 
-  void updateChoice({required int index, required Choice newChoice}) {
-    state[index] = newChoice;
-  }
+  void changeValue({required int index, required String newValue}) =>
+      state[index].value = newValue;
+  void changeColor({required int index, required Color newColor}) =>
+      state[index].color = newColor;
 }
 
 final choiceListProvider = NotifierProvider<ChoiceListNotifier, List<Choice>>(

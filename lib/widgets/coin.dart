@@ -30,12 +30,14 @@ class Coin extends ConsumerWidget {
                 .read(resultChoiceProvider.notifier)
                 .setChoice(newChoice: settledChoice);
           },
+          onLongPress: () =>
+              ref.read(resultChoiceProvider.notifier).resetChoice(),
           shape: const CircleBorder(),
           child: Container(
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              color: choice.indicator,
+              color: choice.color,
               shape: BoxShape.circle,
               border: Border.all(color: Colors.white, width: 8),
             ),

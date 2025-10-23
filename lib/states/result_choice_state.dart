@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ResultChoiceNotifier extends Notifier<Choice> {
   @override
-  Choice build() => Choice(value: 'Click to flip', indicator: Colors.blue);
+  Choice build() => Choice(value: 'Click to flip', color: Colors.blue);
 
   void setChoice({required Choice newChoice}) => state = newChoice;
+  void resetChoice() =>
+      state = Choice(value: 'Click to flip', color: Colors.blue);
 }
 
 final resultChoiceProvider = NotifierProvider<ResultChoiceNotifier, Choice>(

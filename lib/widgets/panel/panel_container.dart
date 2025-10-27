@@ -1,15 +1,15 @@
 import 'package:dxqd/states/choice_list_state.dart';
 import 'package:dxqd/models/choice.dart';
-import 'package:dxqd/widgets/editables.dart';
+import 'package:dxqd/widgets/panel/panel_editables.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class Panel extends ConsumerStatefulWidget {
+class PanelContainer extends ConsumerStatefulWidget {
   final int choiceIndex;
   final Color textColor;
 
-  const Panel({
+  const PanelContainer({
     super.key,
     required this.choiceIndex,
     this.textColor = Colors.black,
@@ -19,7 +19,7 @@ class Panel extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _State();
 }
 
-class _State extends ConsumerState<Panel> {
+class _State extends ConsumerState<PanelContainer> {
   bool isEditing = false;
 
   @override
@@ -36,7 +36,7 @@ class _State extends ConsumerState<Panel> {
               ? Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Editables(choiceIndex: widget.choiceIndex),
+                    PanelEditables(choiceIndex: widget.choiceIndex),
                     IconButton(
                       onPressed: () => setState(() => isEditing = !isEditing),
                       icon: Icon(Icons.close),

@@ -1,14 +1,9 @@
 import 'package:dxqd/models/choice.dart';
-import 'package:flutter/material.dart';
+import 'package:dxqd/utils/coin_constant.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ResultChoiceNotifier extends Notifier<Choice> {
-  static final defaultChoice = Choice(
-    value: 'Click to flip',
-    color: Colors.blue,
-  );
-
   @override
   Choice build() => defaultChoice;
 

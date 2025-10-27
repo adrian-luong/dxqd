@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class Editables extends ConsumerWidget {
+class PanelEditables extends ConsumerWidget {
   final int choiceIndex;
 
-  const Editables({super.key, required this.choiceIndex});
+  const PanelEditables({super.key, required this.choiceIndex});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
